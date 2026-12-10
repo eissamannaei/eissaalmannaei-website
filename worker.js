@@ -1,0 +1,94 @@
+// Cloudflare Worker: serves the static site, and handles the gifts form at POST /api/gift.
+// The form data goes to the «Customer Intelligence OS» sheet through its Apps Script web app.
+// SHEET_URL (the Apps Script /exec URL) is a plain var in wrangler.jsonc.
+// SHEET_TOKEN (the script's SHARED_TOKEN) is a secret: set it in Cloudflare, never in the repo.
+
+const GIFTS = new Set(['claude-desk', '30-days', 'first-product']);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const ALLOWED_ORIGINS = /^(https:\/\/(www\.)?eissaalmannaei\.ae|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
+
+const json = (body, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
+
+// Guides open only after the form: a cookie lists the gifts this browser has unlocked.
+// It stops casual link sharing; it is not meant to be tamper-proof.
+const COOKIE = 'eg_gifts';
+const unlocked = request => {
+  const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)eg_gifts=([^;]*)/);
+  return new Set((m ? decodeURIComponent(m[1]) : '').split('.').filter(g => GIFTS.has(g)));
+};
+const unlockCookie = (request, gift) => {
+  const set = unlocked(request); set.add(gift);
+  return `${COOKIE}=${[...set].join('.')}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
+};
+// /gifts/<slug>/... (the web guide) and /gifts/files/<slug>.pdf
+const gatedGift = path => {
+  const m = path.match(/^\/gifts\/(?:files\/([a-z0-9-]+)\.pdf|([a-z0-9-]+)(?:\/.*)?)$/);
+  const g = m && (m[1] || m[2]);
+  return g && GIFTS.has(g) ? g : null;
+};
+
+async function handleGift(request, env) {
+  if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+  const origin = request.headers.get('origin');
+  if (origin && !ALLOWED_ORIGINS.test(origin)) return json({ ok: false, error: 'origin' }, 403);
+
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, error: 'invalid' }, 400); }
+  const gift = String(b.gift || '');
+  const name = String(b.name || '').trim().slice(0, 80);
+  const email = String(b.email || '').trim().toLowerCase().slice(0, 120);
+  const ig = String(b.ig || '').trim().replace(/^@/, '');
+  const mc = String(b.mc || '').trim();
+  const file = `/gifts/files/${gift}.pdf`;
+  const guide = `/gifts/${gift}/`;
+
+  if (!GIFTS.has(gift) || name.length < 2 || !EMAIL_RE.test(email)) return json({ ok: false, error: 'invalid' }, 400);
+  if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return json({ ok: false, error: 'invalid' }, 400);
+  // Honeypot: bots fill the hidden field. Answer as if it worked, record nothing.
+  if (b.website) return json({ ok: true, file, guide });
+
+  const event = {
+    token: env.SHEET_TOKEN,
+    event_type: 'LEAD_MAGNET_REQUEST',
+    channel: 'website',
+    lead_magnet_id: 'LM-' + gift,
+    campaign_id: 'gifts-page',
+    name, email, ig_username: ig,
+  };
+  if (/^[0-9]{1,20}$/.test(mc)) event.manychat_contact_id = mc;
+
+  // The gift is delivered even if the sheet is down; the failure is logged for follow-up.
+  if (env.SHEET_URL && env.SHEET_TOKEN) {
+    try {
+      const r = await fetch(env.SHEET_URL, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(event),
+        signal: AbortSignal.timeout(10000),
+      });
+      const out = await r.json().catch(() => ({}));
+      if (!out.ok) console.error('sheet_rejected', gift, out.error || r.status);
+    } catch (err) {
+      console.error('sheet_unreachable', gift, String(err));
+    }
+  } else {
+    console.error('sheet_not_configured', gift);
+  }
+  return json({ ok: true, file, guide }, 200, { 'set-cookie': unlockCookie(request, gift) });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/gift') return handleGift(request, env);
+    const gift = gatedGift(url.pathname);
+    if (gift) {
+      if (!unlocked(request).has(gift)) return Response.redirect(`${url.origin}/gifts/?g=${gift}`, 302);
+      const res = await env.ASSETS.fetch(request);
+      const out = new Response(res.body, res);
+      out.headers.set('cache-control', 'private, no-store');
+      out.headers.set('x-robots-tag', 'noindex');
+      return out;
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

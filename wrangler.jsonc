@@ -1,8 +1,14 @@
 {
   "name": "eissaalmannaei-website",
   "compatibility_date": "2025-06-01",
+  "main": "worker.js",
+  "vars": {
+    "SHEET_URL": "https://script.google.com/macros/s/AKfycbxVuTQvPie29mkCQ99j7HNuBwp1rUCF2zLJN3btCDlJ_YaPq06A9ZEl9pNkdFZGEAXx/exec"
+  },
   "assets": {
     "directory": "./",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/gifts/files/*", "/gifts/claude-desk*", "/gifts/30-days*", "/gifts/first-product*"]
   }
 }

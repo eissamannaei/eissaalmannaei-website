@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هدايا مجانية | عيسى المناعي</title>
+  <link rel="canonical" href="https://eissaalmannaei.ae/gifts/">
+  <meta name="description" content="أدلة عملية مجانية من عيسى المناعي لاستخدام Claude في شغلك ومشروعك.">
+  <meta property="og:title" content="هدايا مجانية من عيسى المناعي">
+  <meta property="og:description" content="أدلة عملية مجانية لاستخدام Claude في شغلك ومشروعك.">
+  <meta property="og:image" content="https://eissaalmannaei.ae/images/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <style>
+    :root {
+      --ink: #1e1e1e; --ink-soft: #626262; --bg: #ffffff; --panel: #f7f7f7;
+      --accent: #2d5bff; --accent-press: #1e47e0; --accent-tint: #eaf0ff; --line: #e4e4e4;
+      --ok: #0f9d58; --ok-tint: #e9f7ef;
+    }
+    body { font-family: "IBM Plex Sans Arabic", "Space Grotesk", sans-serif; background: var(--bg); color: var(--ink); }
+    .mono { font-family: "JetBrains Mono", "IBM Plex Sans Arabic", monospace; font-size: 12px; font-weight: 500; color: var(--ink-soft); line-height: 1.6; }
+    .num { font-family: "Space Grotesk", sans-serif; }
+    .view { display: none; } .view.on { display: block; }
+    .field { width: 100%; border: 1px solid var(--line); border-radius: 2px; padding: 12px 14px; font-size: 16px; background: #fff; }
+    .field:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+    .ltr { direction: ltr; text-align: right; }
+    .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky top-0 z-50 border-b border-[#e4e4e4] bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[56rem] items-center justify-between px-5 py-3 sm:px-8">
+      <a href="/ar/" class="-my-2 py-3 text-sm font-semibold">عيسى المناعي</a>
+      <a href="/consultation/" class="-my-2 py-3 text-sm font-semibold text-[#2d5bff] hover:text-[#1e47e0]">احجز استشارة</a>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-[56rem] px-5 pb-20 sm:px-8">
+
+    <!-- 1) المتجر -->
+    <section id="v-store" class="view">
+      <div class="flex flex-col items-center py-12 text-center sm:py-16">
+        <img src="/images/eissa.jpg" alt="عيسى المناعي" class="mb-5 h-20 w-20 rounded-full object-cover ring-4 ring-[#eaf0ff]">
+        <p class="mono mb-3 flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-[#2d5bff]"></span>هدايا مجانية · Free guides</p>
+        <h1 class="mb-3 text-3xl font-bold leading-tight sm:text-4xl">اختار هديتك</h1>
+        <p class="max-w-md text-base leading-relaxed text-[#626262]">أدلة عملية كتبتها عشان تبدأ تستخدم Claude في شغلك ومشروعك من اليوم. كلها مجانية، خذ اللي يناسبك.</p>
+      </div>
+      <div id="cards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- 2) صفحة الهدية -->
+    <section id="v-gift" class="view py-8">
+      <a href="#" data-home class="mono mb-4 inline-flex items-center gap-1 py-3 text-[13px] hover:text-[#1e1e1e]">→ كل الهدايا</a>
+      <div class="grid gap-8 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <img id="g-cover" alt="" class="mb-6 w-full rounded-[4px] border border-[#e4e4e4]">
+          <p id="g-kind" class="mono mb-2"></p>
+          <h1 id="g-title" class="mb-3 text-3xl font-bold leading-tight"></h1>
+          <p id="g-desc" class="mb-5 leading-relaxed text-[#626262]"></p>
+          <ul id="g-points" class="space-y-3"></ul>
+        </div>
+        <div>
+          <form id="form" novalidate class="rounded-[4px] border border-[#e4e4e4] bg-[#f7f7f7] p-5 sm:p-6 lg:sticky lg:top-20">
+            <p class="mb-1 text-lg font-bold">احصل على الهدية مجانًا</p>
+            <p class="mb-5 text-sm text-[#626262]">عبّ بياناتك، والدليل يفتح لك على طول.</p>
+            <label class="mb-1 block text-sm font-medium" for="f-name">الاسم</label>
+            <input id="f-name" name="name" class="field mb-4" autocomplete="name" maxlength="80" required>
+            <label class="mb-1 block text-sm font-medium" for="f-email">الإيميل</label>
+            <input id="f-email" name="email" type="email" class="field ltr mb-4" autocomplete="email" inputmode="email" maxlength="120" required>
+            <label class="mb-1 block text-sm font-medium" for="f-ig">حسابك في إنستغرام <span class="text-[#626262]">(اختياري)</span></label>
+            <input id="f-ig" name="ig" class="field ltr mb-4" placeholder="@username" autocomplete="off" maxlength="31">
+            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p id="f-err" class="mb-3 hidden text-sm text-[#c0392b]" role="alert"></p>
+            <button id="f-btn" type="submit" class="w-full rounded-[2px] bg-[#2d5bff] px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#1e47e0] disabled:opacity-60">احصل على الهدية ←</button>
+            <p class="mt-4 text-xs leading-relaxed text-[#626262]">بياناتك تنحفظ عندي بس، وما تنشارك مع أي جهة. تبي تحذفها؟ راسلني على <a class="underline" href="https://wa.me/971569441119">واتساب</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) تم -->
+    <section id="v-done" class="view">
+      <div class="mx-auto flex max-w-md flex-col items-center py-16 text-center">
+        <div class="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-[#e9f7ef]">
+          <div class="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f9d58]">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+        </div>
+        <h1 class="mb-3 text-3xl font-bold">هديتك جاهزة</h1>
+        <p class="mb-8 text-[#626262]">افتح الدليل وانسخ البرومبتات منه مباشرة، أو <b class="text-[#1e1e1e]">حمّله PDF</b> وخلّه عندك. وترجع له متى ما تبي من نفس الجهاز.</p>
+        <a id="d-guide" href="#" class="mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#0e0e0e] px-6 py-4 text-base font-semibold text-white hover:bg-[#2b2b2b]">افتح الدليل <span aria-hidden="true">←</span></a>
+        <a id="d-link" href="#" download class="mb-3 w-full rounded-full border border-[#1e1e1e] px-6 py-3.5 text-sm font-semibold hover:bg-[#f7f7f7]">حمّل نسخة PDF</a>
+        <a href="#" data-home class="mb-10 inline-block py-3 text-sm font-semibold text-[#626262] hover:text-[#1e1e1e]">شوف باقي الهدايا</a>
+        <div class="w-full rounded-[4px] border border-[#c9d8ff] bg-[#eaf0ff] p-5 text-right">
+          <p class="mb-1 font-bold">تبي تطبّقها على شغلك أنت؟</p>
+          <p class="mb-3 text-sm leading-relaxed text-[#626262]">في جلسة فردية نفرز مهامك: شو يتفوّض للذكاء الاصطناعي، وشو يبقى عندك.</p>
+          <a href="/consultation/" class="-my-1 inline-block py-2.5 text-sm font-semibold text-[#2d5bff] hover:text-[#1e47e0]">احجز استشارة ←</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#e4e4e4] py-6 text-center">
+    <a href="/ar/" class="mono inline-block py-3 hover:text-[#1e1e1e]">eissaalmannaei.ae</a>
+  </footer>
+
+<script>
+const GIFTS = [
+  { slug: 'claude-desk', kind: 'دليل عملي · 6 صفحات', title: 'Claude في مكتبك',
+    desc: 'افرز مهام أسبوعك أول، وبعدها اربط Claude بالأدوات اللي لها سبب. هالدليل يبدأ من شغلك أنت، مب من الأدوات.',
+    points: ['خريطة أسبوعك في ثلاث خانات: شو تسلّمه، شو يجهزه لك، وشو يبقى عندك', 'خطوات ربط Connectors ومشروع فيه سياق شغلك', 'برومبت موجز الصبح ومسودات الردود، جاهزة للنسخ'] },
+  { slug: '30-days', kind: 'خطة عملية · 5 صفحات', title: '30 يوم مع Claude',
+    desc: 'تدور وظيفة، أو تبي تكبر في شغلك، أو تبدأ مشروع؟ رهان واحد لـ 30 يوم، وClaude يراجع معاك كل أسبوع.',
+    points: ['برومبت جرد الوقت: وين تروح ساعاتك فعلًا', 'برومبت اختيار الرهان: هدف واحد ينقاس برقم', 'مراجعة أسبوعية صادقة بالعربي والإنجليزي'] },
+  { slug: 'first-product', kind: 'دليل عملي · 6 صفحات', title: 'من خبرتك لأول منتج',
+    desc: 'اطلع فكرة منتجك الرقمي من خبرتك، واختبرها مع ناس حقيقيين قبل ما تكتب صفحة وحدة.',
+    points: ['مقابلة تطلّع الأشياء اللي الناس يسألونك عنها دايمًا', 'صفحة عرض ورسالة واتساب تختبر فيها الفكرة', 'برومبت بناء يعتمد على كلامك وتجربتك أنت'] },
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const unlockedGifts = () => ((document.cookie.match(/(?:^|;\s*)eg_gifts=([^;]*)/) || [])[1] || '').split('.');
+const store = (k, v) => { try { v === undefined ? (v = sessionStorage.getItem(k)) : sessionStorage.setItem(k, v); } catch (e) {} return v; };
+
+// حساب إنستغرام ورقم ManyChat يجون من رابط الأتمتة، ونشيلهم من الرابط عشان ما ينشاركون
+(function captureParams() {
+  const q = new URLSearchParams(location.search);
+  const ig = (q.get('ig') || '').replace(/^@/, '').trim();
+  const mc = (q.get('mc') || '').trim();
+  if (/^[A-Za-z0-9._]{1,30}$/.test(ig)) store('gift_ig', ig);
+  if (/^[0-9]{1,20}$/.test(mc)) store('gift_mc', mc);
+  if (q.has('ig') || q.has('mc')) { q.delete('ig'); q.delete('mc'); const s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); }
+})();
+
+$('#cards').innerHTML = GIFTS.map(g => `
+  <a href="?g=${g.slug}" data-gift="${g.slug}" class="group flex flex-col overflow-hidden rounded-[4px] border border-[#e4e4e4] bg-white transition-colors hover:border-[#2d5bff]">
+    <img src="covers/${g.slug}.jpg" alt="" loading="lazy" class="aspect-[911/497] w-full border-b border-[#e4e4e4] object-cover">
+    <div class="flex flex-1 flex-col p-5">
+      <p class="mono mb-2">${esc(g.kind)}</p>
+      <h2 class="mb-2 text-lg font-bold">${esc(g.title)}</h2>
+      <p class="mb-5 flex-1 text-sm leading-relaxed text-[#626262]">${esc(g.desc)}</p>
+      <div class="flex items-center justify-between">
+        <span class="num rounded-full bg-[#eaf0ff] px-3 py-1 text-xs font-bold text-[#2d5bff]">FREE · مجاني</span>
+        <span class="text-sm font-semibold text-[#2d5bff] group-hover:text-[#1e47e0]">احصل عليها ←</span>
+      </div>
+    </div>
+  </a>`).join('');
+
+function show(view) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view)); window.scrollTo(0, 0); }
+let current = null;
+function route() {
+  const slug = new URLSearchParams(location.search).get('g');
+  const g = GIFTS.find(x => x.slug === slug);
+  if (!g) { current = null; document.title = 'هدايا مجانية | عيسى المناعي'; return show('store'); }
+  if (unlockedGifts().includes(g.slug)) { location.replace('/gifts/' + g.slug + '/'); return; }
+  current = g;
+  document.title = g.title + ' | هدية مجانية من عيسى المناعي';
+  $('#g-cover').src = 'covers/' + g.slug + '.jpg';
+  $('#g-kind').textContent = g.kind;
+  $('#g-title').textContent = g.title;
+  $('#g-desc').textContent = g.desc;
+  $('#g-points').innerHTML = g.points.map(p => `<li class="flex gap-3 leading-relaxed"><span class="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#2d5bff]"></span><span>${esc(p)}</span></li>`).join('');
+  $('#f-ig').value = $('#f-ig').value || store('gift_ig') || '';
+  $('#f-name').value = $('#f-name').value || store('gift_name') || '';
+  $('#f-email').value = $('#f-email').value || store('gift_email') || '';
+  $('#f-err').classList.add('hidden');
+  show('gift');
+}
+function go(url) { history.pushState(null, '', url); route(); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-gift],[data-home]');
+  if (!a) return;
+  e.preventDefault();
+  go(a.hasAttribute('data-home') ? location.pathname : '?g=' + a.dataset.gift);
+});
+window.addEventListener('popstate', route);
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = m => { $('#f-err').textContent = m; $('#f-err').classList.remove('hidden'); };
+  const name = $('#f-name').value.trim();
+  const email = $('#f-email').value.trim();
+  const ig = $('#f-ig').value.trim().replace(/^@/, '');
+  if (name.length < 2) return err('اكتب اسمك.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('تأكد من الإيميل.');
+  if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return err('حساب إنستغرام فيه حروف إنجليزية وأرقام ونقطة وشرطة سفلية بس.');
+  const btn = $('#f-btn'); btn.disabled = true; btn.textContent = 'لحظة...';
+  try {
+    const r = await fetch('/api/gift', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ gift: current.slug, name, email, ig, mc: store('gift_mc') || '', website: e.target.website.value }) });
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok || !out.ok) throw new Error(out.error || 'failed');
+    store('gift_name', name); store('gift_email', email); if (ig) store('gift_ig', ig);
+    $('#d-link').href = out.file;
+    $('#d-guide').href = out.guide;
+    show('done');
+  } catch (x) {
+    err(x.message === 'invalid' ? 'تأكد من بياناتك وجرب مرة ثانية.' : 'صار خلل بسيط. جرب مرة ثانية بعد شوي.');
+  } finally { btn.disabled = false; btn.textContent = 'احصل على الهدية ←'; }
+});
+
+route();
+</script>
+</body>
+</html>
