@@ -4,7 +4,13 @@
 // SHEET_TOKEN (the script's SHARED_TOKEN) is a secret: set it in Cloudflare, never in the repo.
 
 const GIFTS = new Set(['claude-desk', '30-days', 'first-product']);
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// The name a downloaded PDF is saved under, so people remember who it came from.
+const PDF_NAMES = {
+  'claude-desk': 'وظّف Claude في مشروعك - دليل عيسى المناعي.pdf',
+  '30-days': '30 يوم مع Claude - دليل عيسى المناعي.pdf',
+  'first-product': 'من خبرتك لأول منتج - دليل عيسى المناعي.pdf',
+};
+const EMAIL_RE =/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_ORIGINS = /^(https:\/\/(www\.)?eissaalmannaei\.ae|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 
 const json = (body, status = 200, extra = {}) =>
@@ -87,6 +93,10 @@ export default {
       const out = new Response(res.body, res);
       out.headers.set('cache-control', 'private, no-store');
       out.headers.set('x-robots-tag', 'noindex');
+      if (url.pathname.endsWith('.pdf') && PDF_NAMES[gift]) {
+        out.headers.set('content-disposition',
+          `attachment; filename="Eissa-Almannaei-${gift}.pdf"; filename*=UTF-8''${encodeURIComponent(PDF_NAMES[gift])}`);
+      }
       return out;
     }
     return env.ASSETS.fetch(request);
