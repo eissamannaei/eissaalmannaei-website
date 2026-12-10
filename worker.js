@@ -3,6 +3,8 @@
 // SHEET_URL (the Apps Script /exec URL) is a plain var in wrangler.jsonc.
 // SHEET_TOKEN (the script's SHARED_TOKEN) is a secret: set it in Cloudflare, never in the repo.
 
+import { checkLead } from './gifts/lead-check.js';
+
 const GIFTS = new Set(['claude-desk', '30-days', 'first-product']);
 // The name a downloaded PDF is saved under, so people remember who it came from.
 const PDF_NAMES = {
@@ -10,7 +12,6 @@ const PDF_NAMES = {
   '30-days': '30 يوم مع Claude - دليل عيسى المناعي.pdf',
   'first-product': 'من خبرتك لأول منتج - دليل عيسى المناعي.pdf',
 };
-const EMAIL_RE =/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_ORIGINS = /^(https:\/\/(www\.)?eissaalmannaei\.ae|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 
 const json = (body, status = 200, extra = {}) =>
@@ -42,14 +43,16 @@ async function handleGift(request, env) {
   let b;
   try { b = await request.json(); } catch { return json({ ok: false, error: 'invalid' }, 400); }
   const gift = String(b.gift || '');
-  const name = String(b.name || '').trim().slice(0, 80);
-  const email = String(b.email || '').trim().toLowerCase().slice(0, 120);
   const ig = String(b.ig || '').trim().replace(/^@/, '');
   const mc = String(b.mc || '').trim();
   const file = `/gifts/files/${gift}.pdf`;
   const guide = `/gifts/${gift}/`;
 
-  if (!GIFTS.has(gift) || name.length < 2 || !EMAIL_RE.test(email)) return json({ ok: false, error: 'invalid' }, 400);
+  if (!GIFTS.has(gift)) return json({ ok: false, error: 'invalid' }, 400);
+  // No gift without a full name, a real-looking email and phone number.
+  const lead = checkLead({ name: b.name, email: b.email, phone: b.phone });
+  if (lead.error) return json({ ok: false, error: lead.error }, 400);
+  const { name, email, phone } = lead;
   if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return json({ ok: false, error: 'invalid' }, 400);
   // Honeypot: bots fill the hidden field. Answer as if it worked, record nothing.
   if (b.website) return json({ ok: true, file, guide });
@@ -60,7 +63,7 @@ async function handleGift(request, env) {
     channel: 'website',
     lead_magnet_id: 'LM-' + gift,
     campaign_id: 'gifts-page',
-    name, email, ig_username: ig,
+    name, email, phone, ig_username: ig,
   };
   if (/^[0-9]{1,20}$/.test(mc)) event.manychat_contact_id = mc;
 

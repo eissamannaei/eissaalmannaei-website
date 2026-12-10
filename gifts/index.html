@@ -65,10 +65,12 @@
           <form id="form" novalidate class="rounded-[4px] border border-[#e4e4e4] bg-[#f7f7f7] p-5 sm:p-6 lg:sticky lg:top-20">
             <p class="mb-1 text-lg font-bold">احصل على الهدية مجانًا</p>
             <p class="mb-5 text-sm text-[#626262]">عبّ بياناتك، والدليل يفتح لك على طول.</p>
-            <label class="mb-1 block text-sm font-medium" for="f-name">الاسم</label>
-            <input id="f-name" name="name" class="field mb-4" autocomplete="name" maxlength="80" required>
+            <label class="mb-1 block text-sm font-medium" for="f-name">الاسم الكامل</label>
+            <input id="f-name" name="name" class="field mb-4" autocomplete="name" maxlength="80" placeholder="الاسم الأول واسم العائلة" required>
             <label class="mb-1 block text-sm font-medium" for="f-email">الإيميل</label>
             <input id="f-email" name="email" type="email" class="field ltr mb-4" autocomplete="email" inputmode="email" maxlength="120" required>
+            <label class="mb-1 block text-sm font-medium" for="f-phone">رقم الموبايل</label>
+            <input id="f-phone" name="phone" type="tel" class="field ltr mb-4" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="05X XXX XXXX" required>
             <label class="mb-1 block text-sm font-medium" for="f-ig">حسابك في إنستغرام <span class="text-[#626262]">(اختياري)</span></label>
             <input id="f-ig" name="ig" class="field ltr mb-4" placeholder="@username" autocomplete="off" maxlength="31">
             <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -162,8 +164,8 @@ function route() {
   $('#g-desc').textContent = g.desc;
   $('#g-points').innerHTML = g.points.map(p => `<li class="flex gap-3 leading-relaxed"><span class="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#2d5bff]"></span><span>${esc(p)}</span></li>`).join('');
   $('#f-ig').value = $('#f-ig').value || store('gift_ig') || '';
-  $('#f-name').value = $('#f-name').value || store('gift_name') || '';
-  $('#f-email').value = $('#f-email').value || store('gift_email') || '';
+  // كل هدية تحتاج تعبئة جديدة: الحقول تبدأ فاضية في كل مرة
+  $('#f-name').value = ''; $('#f-email').value = ''; $('#f-phone').value = '';
   $('#f-err').classList.add('hidden');
   show('gift');
 }
@@ -176,27 +178,32 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('popstate', route);
 
+const FIELD_ERR = {
+  name: 'اكتب اسمك الأول واسم العائلة، بالحروف بس.',
+  email: 'الإيميل مب واضح. تأكد منه، يمكن فيه غلطة.',
+  phone: 'اكتب رقم موبايل صحيح يبدأ بـ 05، أو رقم دولي مع رمز الدولة.',
+};
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   const err = m => { $('#f-err').textContent = m; $('#f-err').classList.remove('hidden'); };
-  const name = $('#f-name').value.trim();
-  const email = $('#f-email').value.trim();
   const ig = $('#f-ig').value.trim().replace(/^@/, '');
-  if (name.length < 2) return err('اكتب اسمك.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('تأكد من الإيميل.');
+  const { checkLead } = await import('/gifts/lead-check.js');
+  const lead = checkLead({ name: $('#f-name').value, email: $('#f-email').value, phone: $('#f-phone').value });
+  if (lead.error) return err(FIELD_ERR[lead.error]);
+  const { name, email, phone } = lead;
   if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return err('حساب إنستغرام فيه حروف إنجليزية وأرقام ونقطة وشرطة سفلية بس.');
   const btn = $('#f-btn'); btn.disabled = true; btn.textContent = 'لحظة...';
   try {
     const r = await fetch('/api/gift', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ gift: current.slug, name, email, ig, mc: store('gift_mc') || '', website: e.target.website.value }) });
+      body: JSON.stringify({ gift: current.slug, name, email, phone, ig, mc: store('gift_mc') || '', website: e.target.website.value }) });
     const out = await r.json().catch(() => ({}));
     if (!r.ok || !out.ok) throw new Error(out.error || 'failed');
-    store('gift_name', name); store('gift_email', email); if (ig) store('gift_ig', ig);
+    if (ig) store('gift_ig', ig);
     $('#d-link').href = out.file;
     $('#d-guide').href = out.guide;
     show('done');
   } catch (x) {
-    err(x.message === 'invalid' ? 'تأكد من بياناتك وجرب مرة ثانية.' : 'صار خلل بسيط. جرب مرة ثانية بعد شوي.');
+    err(FIELD_ERR[x.message] || (x.message === 'invalid' ? 'تأكد من بياناتك وجرب مرة ثانية.' : 'صار خلل بسيط. جرب مرة ثانية بعد شوي.'));
   } finally { btn.disabled = false; btn.textContent = 'احصل على الهدية ←'; }
 });
 
