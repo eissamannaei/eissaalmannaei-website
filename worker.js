@@ -5,12 +5,13 @@
 
 import { checkLead } from './gifts/lead-check.js';
 
-const GIFTS = new Set(['claude-desk', '30-days', 'first-product']);
+const GIFTS = new Set(['claude-desk', '30-days', 'first-product', 'b2a']);
 // The name a downloaded PDF is saved under, so people remember who it came from.
 const PDF_NAMES = {
   'claude-desk': 'وظّف Claude في مشروعك - دليل عيسى المناعي.pdf',
   '30-days': '30 يوم مع Claude - دليل عيسى المناعي.pdf',
   'first-product': 'من خبرتك لأول منتج - دليل عيسى المناعي.pdf',
+  'b2a': 'جهّز موقعك للوكلاء - دليل عيسى المناعي.pdf',
 };
 const ALLOWED_ORIGINS = /^(https:\/\/(www\.)?eissaalmannaei\.ae|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 
