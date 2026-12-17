@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام تشغيل بالوكلاء: رتّب شغلك المتكرر بالذكاء الاصطناعي | عيسى المناعي</title>
+<meta name="description" content="عيسى المناعي يبني نظام تشغيل بالوكلاء للموظفين والجهات: مهام واضحة، ذاكرة متكاملة، أدلة عمل مكتوبة، ومراجعة بشرية قبل أي نشر أو قرار. نبدأ من مهمة وحدة تتكرر.">
+<link rel="canonical" href="https://eissaalmannaei.ae/ai-agent-os/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:url" content="https://eissaalmannaei.ae/ai-agent-os/">
+<meta property="og:title" content="نظام تشغيل بالوكلاء | عيسى المناعي">
+<meta property="og:description" content="الوكلاء يجهّزون الشغل، والقرار يبقى عندك. شوف كيف يشتغل مكتب كامل من الوكلاء حول ذاكرة متكاملة.">
+<meta property="og:image" content="https://eissaalmannaei.ae/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1e1e1e; --ink-soft: #626262; --bg: #ffffff; --panel: #f7f7f7;
+  --accent: #2d5bff; --accent-tint: #eaf0ff; --line: #e4e4e4;
+  --night: #0b1230; --night-2: #121b45; --owner: #f97316; --mem: #c084fc;
+  --font: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+.top .brand { font-weight: 700; text-decoration: none; font-size: 17px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 500; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer; font-family: inherit; }
+.btn:hover { background: #1e47e0; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+.hero { padding: clamp(40px, 7vw, 84px) 0 28px; }
+.eyebrow { font-size: 14px; font-weight: 500; color: var(--accent); }
+h1 { font-size: clamp(30px, 4.6vw, 54px); line-height: 1.25; margin: 10px 0 16px; font-weight: 700; max-width: 17ch; }
+.lede-2 { margin-top: 12px !important; font-size: 16px !important; }
+.lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-soft); max-width: 58ch; margin: 0; }
+
+.demo-note { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 13.5px; color: var(--ink-soft); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+.demo-note i { width: 8px; height: 8px; border-radius: 50%; background: var(--owner); display: inline-block; }
+
+/* stage */
+.stage-wrap { background: var(--night); border-radius: 22px; padding: 14px; margin-top: 30px; box-shadow: 0 30px 80px -40px rgba(11,18,48,.6); }
+.stage { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1672 / 941; background: var(--night-2); container-type: inline-size; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s ease; }
+.stage img.off { opacity: 0; }
+.stage svg.ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ribbon { position: absolute; top: 10px; inset-inline-end: 50%; transform: translateX(50%); z-index: 6; font-size: 12px; color: #e2e8ff; background: rgba(11,18,48,.72); border: 1px solid rgba(255,255,255,.18); padding: 3px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; }
+
+.chip { position: absolute; z-index: 4; transform: translate(50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0; padding: 5px 12px 6px; border-radius: 12px; background: rgba(11,18,48,.82); border: 1.5px solid var(--c); color: #fff; cursor: pointer; font-family: inherit; text-align: center; white-space: nowrap; box-shadow: 0 6px 18px -8px var(--c); transition: transform .2s ease, background .2s ease; }
+.chip:hover, .chip.on { background: rgba(11,18,48,.96); transform: translate(50%, -50%) scale(1.06); }
+.chip.hot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent), 0 0 26px var(--c); }
+.chip::after { content: ""; position: absolute; inset: -8px; }
+.chip b { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.chip small { font-size: 11.5px; color: color-mix(in srgb, var(--c) 55%, #fff); line-height: 1.3; }
+
+.owner { position: absolute; z-index: 5; top: 14px; display: flex; flex-direction: column; gap: 1px; padding: 8px 14px; border-radius: 14px; background: rgba(11,18,48,.88); border: 2px solid var(--owner); color: #fff; box-shadow: 0 0 24px -6px var(--owner); transition: box-shadow .3s ease; }
+.owner b { font-size: 15px; }
+.owner span { font-size: 12px; color: #fdba74; }
+.owner.wait { box-shadow: 0 0 0 5px rgba(249,115,22,.35), 0 0 34px var(--owner); }
+
+.mem { fill: none; stroke-width: 2; opacity: .14; }
+.trail { fill: none; stroke-width: 7; stroke-linecap: round; opacity: .9; }
+.link { fill: none; stroke: #f97316; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .55; }
+.link.on { stroke-width: 5; opacity: .95; }
+.arrive { fill: none; stroke-width: 5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.arrive.in { animation: land .7s ease-out forwards; }
+@keyframes land { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: .85; transform: scale(1); } }
+.core-lbl { position: absolute; z-index: 4; transform: translate(50%, -50%); display: flex; flex-direction: column; align-items: center; padding: 4px 14px 5px; border-radius: 999px; background: rgba(46,16,101,.85); border: 1.5px solid #c084fc; color: #fff; white-space: nowrap; pointer-events: none; box-shadow: 0 0 22px -4px #a855f7; }
+.core-lbl b { font-size: 14px; }
+.core-lbl small { font-size: 11px; color: #e9d5ff; }
+.chip.lead { border-width: 2.5px; }
+.chip.lead b::after { content: " · حلقة الوصل"; font-weight: 500; font-size: 11.5px; color: #bfdbfe; }
+.core-glow { fill: url(#coreG); }
+
+.ctrl { position: absolute; z-index: 6; bottom: 10px; inset-inline-start: 10px; display: flex; gap: 6px; }
+.ctrl button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(11,18,48,.75); color: #fff; font-size: 16px; cursor: pointer; }
+.ctrl button:hover { background: rgba(45,91,255,.85); }
+
+.dept-card { position: absolute; z-index: 7; bottom: 12px; inset-inline-end: 12px; max-width: min(340px, 70%); background: #fff; color: var(--ink); border-radius: 14px; padding: 12px 16px 14px; border-top: 4px solid var(--c); box-shadow: 0 18px 40px -18px rgba(0,0,0,.5); font-size: 14px; }
+.dept-card[hidden] { display: none; }
+.dept-card h3 { margin: 0; font-size: 17px; }
+.dept-card .who { font-size: 12.5px; color: var(--ink-soft); }
+.dept-card p { margin: 6px 0 0; }
+.dept-card .x { position: absolute; top: 6px; inset-inline-end: 8px; border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--ink-soft); }
+
+/* story bar */
+.story { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 14px 6px 4px; color: #e2e8ff; }
+.story .step-n { font-size: 13px; color: #93a4e8; white-space: nowrap; }
+.story .task { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; order: -1; }
+.story .task span { font-size: 12.5px; color: #b9c3ee; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 3px 10px; }
+.story .task b { color: #fff; font-weight: 500; margin-inline-start: 4px; }
+.story p { margin: 0; font-size: clamp(15px, 1.5vw, 18px); color: #fff; min-height: 2.9em; display: flex; align-items: center; }
+.story .play { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; font-size: 15px; }
+.dots { display: flex; gap: 6px; justify-content: center; padding: 6px 0 4px; }
+.dots button { width: 26px; height: 5px; border-radius: 3px; border: 0; background: rgba(255,255,255,.22); cursor: pointer; padding: 0; }
+.dots button.on { background: #fff; }
+
+/* sections */
+section.block { padding: clamp(48px, 7vw, 88px) 0 0; }
+h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 8px; line-height: 1.3; }
+.sub { color: var(--ink-soft); margin: 0 0 28px; max-width: 60ch; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.rule { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--bg); }
+.rule h3 { margin: 0 0 4px; font-size: 18px; }
+.rule p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.rule .tag { font-size: 12.5px; font-weight: 500; color: var(--accent); }
+
+.os { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: os; }
+.layer { position: relative; border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+.layer:not(:last-child)::after { content: "\2190"; position: absolute; inset-inline-end: -14px; top: 30px; width: 14px; text-align: center; color: var(--accent); font-size: 16px; }
+.lh .ln { font-size: 12.5px; font-weight: 500; color: var(--accent); }
+.lh h3 { margin: 2px 0 0; font-size: 18px; }
+.layer > p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+.doc { margin-top: auto; background: var(--panel); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.doc .dl { width: 100%; font-weight: 700; font-size: 13px; }
+.doc .meta { width: 100%; color: var(--ink-soft); font-size: 12px; }
+.doc .stp { width: 100%; padding-inline-start: 16px; position: relative; }
+.doc .stp::before { content: ""; position: absolute; inset-inline-start: 2px; top: .7em; width: 7px; height: 7px; border-radius: 2px; border: 1.5px solid var(--accent); }
+.doc .sk { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 12.5px; }
+.os-note { margin: 14px 0 0; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 980px) { .os { grid-template-columns: repeat(2, 1fr); } .layer::after { display: none; } }
+@media (max-width: 560px) { .os { grid-template-columns: 1fr; } }
+.choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.path { border-radius: 20px; padding: 26px; background: var(--panel); display: flex; flex-direction: column; gap: 10px; }
+.path.dark { background: var(--ink); color: #fff; }
+.path.dark p { color: #c9c9c9; }
+.path h3 { margin: 0; font-size: 22px; }
+.path p { margin: 0; color: var(--ink-soft); }
+.path .btn { align-self: flex-start; margin-top: 8px; }
+.path.dark .btn.ghost { color: #fff; border-color: #fff; }
+.path.dark .btn.ghost:hover { background: #fff; color: var(--ink); }
+
+.proof { margin: 16px 0 0; font-size: 14px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.proof bdi { font-weight: 700; color: var(--ink); }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { margin: 8px 0 0; color: var(--ink-soft); max-width: 70ch; }
+.giftbox [hidden], .nextbox[hidden], .giftbox[hidden] { display: none !important; }
+.nextbox { margin-top: 18px; border: 1px solid var(--accent); background: var(--accent-tint); border-radius: 20px; padding: 26px; }
+.nextbox h3 { margin: 0 0 6px; font-size: 22px; }
+.nextbox p { margin: 0; color: var(--ink-soft); max-width: 60ch; }
+.giftbox { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; border: 1px solid var(--accent); background: var(--accent-tint); border-radius: 20px; padding: 26px; }
+.gb-intro h3, .gdone h3 { margin: 0 0 6px; font-size: 22px; }
+.gb-intro p, .gdone p { margin: 0; color: var(--ink-soft); }
+#gform { display: flex; flex-direction: column; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fl { font-size: 14px; font-weight: 500; margin: 12px 0 4px; display: block; }
+.fl span { color: var(--ink-soft); font-weight: 400; }
+.fi { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #cfd6ee; border-radius: 10px; background: #fff; color: var(--ink); }
+.fi:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.fi.ltr { direction: ltr; text-align: right; }
+textarea.fi { resize: vertical; }
+.hint { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; left: -9999px; }
+.ferr { margin: 12px 0 0; color: #b42318; font-size: 14px; }
+#gform .btn { align-self: flex-start; margin-top: 16px; }
+.privacy { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.privacy a { color: var(--accent); }
+.gdone { grid-column: 2; }
+.gd-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+@media (max-width: 820px) { .giftbox { grid-template-columns: 1fr; padding: 20px; } .gdone { grid-column: 1; } }
+@media (max-width: 480px) { .frow { grid-template-columns: 1fr; gap: 0; } }
+.gift { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border: 1px dashed var(--accent); background: var(--accent-tint); border-radius: 18px; padding: 18px 22px; }
+.gift p { margin: 0; }
+
+footer { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); padding: 22px clamp(18px, 4vw, 48px); color: var(--ink-soft); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+/* small stages: department name only */
+@container (max-width: 760px) {
+  .chip { padding: 3px 8px 4px; border-radius: 9px; }
+  .chip b { font-size: 11px; }
+  .chip small { font-size: 9.5px; }
+  .chip.lead b::after { content: none; }
+  .core-lbl { padding: 2px 9px 3px; }
+  .core-lbl b { font-size: 10.5px; }
+  .core-lbl small { display: none; }
+  .owner { top: 8px; padding: 4px 9px; border-radius: 10px; }
+  .owner b { font-size: 11.5px; }
+  .owner span { font-size: 10px; }
+  .ribbon { display: none; }
+  .ctrl button { width: 30px; height: 30px; font-size: 13px; }
+}
+@container (max-width: 460px) {
+  .chip b { font-size: 9.5px; }
+  .chip small { display: none; }
+}
+@media (max-width: 640px) {
+  .stage-wrap { margin-inline: calc(-1 * clamp(18px, 4vw, 48px)); border-radius: 0; padding: 8px; }
+  .story { grid-template-columns: 1fr auto; }
+  .story .step-n { grid-column: 1 / -1; }
+  .dept-card { inset-inline: 8px; bottom: 8px; max-width: none; padding: 8px 12px 10px; font-size: 12.5px; }
+  .dept-card h3 { font-size: 14px; }
+  .dept-card p { margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage img { transition: none; }
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://eissaalmannaei.ae/#person",
+   "name": "Eissa Almannaei",
+   "alternateName": "عيسى المناعي",
+   "url": "https://eissaalmannaei.ae/",
+   "jobTitle": "AI Researcher and Speaker",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Abu Dhabi",
+    "addressCountry": "AE"
+   },
+   "sameAs": [
+    "https://www.instagram.com/eissaalmannaei",
+    "https://www.linkedin.com/in/eissa-almannaei-2788bb155"
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://eissaalmannaei.ae/ai-agent-os/#service",
+   "name": "نظام تشغيل بالوكلاء",
+   "alternateName": "AI Agent Operating System",
+   "serviceType": "AI agent workflow design",
+   "description": "تصميم نظام تشغيل بوكلاء الذكاء الاصطناعي للشغل المتكرر: مهام لها مسؤول وحالة، ذاكرة متكاملة، أدلة عمل مكتوبة، ومراجعة بشرية قبل أي نشر.",
+   "provider": {
+    "@id": "https://eissaalmannaei.ae/#person"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Arab Emirates"
+   },
+   "url": "https://eissaalmannaei.ae/ai-agent-os/"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://eissaalmannaei.ae/ai-agent-os/#webpage",
+   "url": "https://eissaalmannaei.ae/ai-agent-os/",
+   "name": "نظام تشغيل بالوكلاء | عيسى المناعي",
+   "inLanguage": "ar",
+   "about": {
+    "@id": "https://eissaalmannaei.ae/ai-agent-os/#service"
+   },
+   "author": {
+    "@id": "https://eissaalmannaei.ae/#person"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://eissaalmannaei.ae/ai-agent-os/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "شو هو نظام التشغيل بالوكلاء؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "طريقة ترتّب فيها الشغل المتكرر: لكل مهمة مسؤول واضح، وذاكرة وحدة للمعلومات، ودليل مكتوب بالخطوات، ومراجعة قبل أي نشر. الوكلاء يجهّزون الشغل، وأنت أو فريقك تعتمدون القرار."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل أحتاج أقسام مثل اللي في العرض؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لا. الأقسام في العرض مثال لطريقة التنظيم. البداية تكون بمهمة وحدة تتكرر، وبعدها تقرر إذا تحتاج توسّع."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "من يقرر قبل النشر أو الإرسال؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الوكيل يجهّز، والقرار والنشر والإرسال تبقى عند الشخص المسؤول. في مكتبي أنا، كل شي يمر على سيف ويوصلني قبل ما يطلع."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "شو عن البيانات الحساسة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نحدد من البداية شو ما ينحط في الأدوات، ومن عنده صلاحية يراجع المخرجات. وسياسة البيانات النهائية تبقى عند جهتك."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "العرض اللي فوق حقيقي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الطريقة حقيقية وأشتغل فيها في شغلي. المهام والأرقام اللي في العرض أمثلة توضيحية، مو بيانات حية."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/ar/">عيسى المناعي</a>
+  <a class="btn" href="/consultation/">احجز استشارة</a>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">نظام تشغيل بالوكلاء</div>
+      <h1>أبني لك نظام تشغيل بالوكلاء، والقرار يبقى عندك.</h1>
+      <p class="lede">نظام التشغيل بالوكلاء طريقة ترتّب فيها شغلك المتكرر: الوكلاء يجهّزون، وكل مهمة لها صاحب وحالة ودليل مكتوب، وأنت تعتمد القرار قبل ما يطلع شي للناس.</p>
+      <p class="lede lede-2">وهذا مكتبي أنا، شغال بنفس الطريقة: أعطي التوجيه لسيف، المنسق العام، وهو يوزّع المهام على الأقسام، وكل قسم يكتب في ذاكرة متكاملة ويقرا منها.</p>
+      <div class="demo-note"><i></i>عرض توضيحي: المهام والأرقام اللي تشوفها هني أمثلة، مو بيانات حية.</div>
+    </div>
+
+    <div class="stage-wrap" id="demo">
+      <div class="stage" id="stage">
+        <p class="sr" id="stageDesc">رسمة لمكتب فيه ثمانية أقسام حول ذاكرة مشتركة في الوسط، وفوقها مربع عيسى المناعي للتوجيه والقرار. عيسى يتواصل مع سيف المنسق العام، وسيف يوزّع على الأقسام. اضغط على أي قسم تعرف شو يسوي.</p>
+        <img id="imgA" alt="">
+        <img id="imgB" class="off" alt="" aria-hidden="true">
+        <svg class="ov" id="ov" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="coreG"><stop offset="0" stop-color="#c084fc" stop-opacity=".55"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g id="memLayer"></g>
+          <g id="flowLayer"></g>
+        </svg>
+        <div id="chips"></div>
+        <div class="core-lbl" id="coreLbl"><b>الذاكرة المتكاملة</b><small>كل قسم يكتب فيها ويقرا منها</small></div>
+        <div class="owner" id="owner"><b>عيسى المناعي</b><span id="ownerState">يقرر عبر سيف</span></div>
+        <div class="ribbon">عرض توضيحي · أمثلة</div>
+        <div class="ctrl">
+          <button type="button" id="rotPrev" aria-label="زاوية سابقة">&#8635;</button>
+          <button type="button" id="rotNext" aria-label="زاوية تالية">&#8634;</button>
+        </div>
+        <div class="dept-card" id="card" hidden role="region" aria-labelledby="cardT">
+          <button class="x" type="button" id="cardX" aria-label="إغلاق">&times;</button>
+          <h3 id="cardT"></h3>
+          <div class="who" id="cardW"></div>
+          <p id="cardP"></p>
+        </div>
+      </div>
+      <div class="story">
+        <span class="step-n" id="stepN"></span>
+        <div class="task" id="task"><span>المهمة <b>CT-0142</b> ريل عن التقرير الأسبوعي</span><span>الدليل <b id="taskPb"></b></span><span>الحالة <b id="taskSt"></b></span></div>
+        <p id="stepT"></p>
+        <button class="play" type="button" id="play" aria-label="إيقاف مؤقت">&#10074;&#10074;</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block">
+      <h2>كيف يشتغل النظام؟</h2>
+      <p class="sub">الرسمة تبين الحركة، واللي يشغّلها نظام مكتوب في ملفات أقدر أفتحها وأراجعها: ملاحظات، ومهام، وأدلة عمل، ووكلاء لكل واحد منهم مهارات محددة.</p>
+      <ol class="os">
+        <li class="layer">
+          <div class="lh"><span class="ln">الملاحظات</span><h3>كل شي ينكتب</h3></div>
+          <p>كل فكرة واجتماع وقرار ورقم ينحفظ في الذاكرة المتكاملة، بتاريخه ومصدره.</p>
+          <div class="doc"><div class="dl">ملاحظة</div>سؤال تكرر 14 مرة في التعليقات: «كيف أختصر التقرير الأسبوعي؟»<div class="meta">المصدر: تعليقات الريلز</div></div>
+        </li>
+        <li class="layer">
+          <div class="lh"><span class="ln">المهام</span><h3>كل مهمة لها رقم وصاحب</h3></div>
+          <p>المهمة تنكتب برقم واحد، وقسم مسؤول، وموعد، وحالة واضحة من البداية للنهاية.</p>
+          <div class="doc"><div class="dl">CT-0142</div>ريل عن التقرير الأسبوعي<div class="meta">المسؤول: التسويق والمحتوى · الموعد: الخميس · الحالة: ينتظر قرار عيسى</div></div>
+        </li>
+        <li class="layer">
+          <div class="lh"><span class="ln">Playbook</span><h3>كل مهمة متكررة لها دليل</h3></div>
+          <p>الوكيل ما يجتهد من الصفر. يتبع دليل مكتوب بالخطوات، وما يتغير الدليل إلا بعد تجربة وموافقتي.</p>
+          <div class="doc"><div class="dl">دليل: كتابة سكربت ريل</div><span class="stp">اقرا الفكرة من الذاكرة</span><span class="stp">اكتب الخطّاف والسكربت</span><span class="stp">مرّره على فحص الأمن</span><span class="stp">ارفعه لسيف</span></div>
+        </li>
+        <li class="layer">
+          <div class="lh"><span class="ln">الوكلاء</span><h3>كل وكيل له مهارة</h3></div>
+          <p>كل قسم فيه وكلاء متخصصين، ولكل واحد مهارات مكتوبة يشتغل فيها، وسيف ينسّق بينهم.</p>
+          <div class="doc"><div class="dl">التسويق والمحتوى</div><span class="sk">كتابة السكربت</span><span class="sk">التصميم</span><span class="sk">المونتاج</span><span class="sk">النشر على المنصات</span></div>
+        </li>
+      </ol>
+      <p class="os-note">الأمثلة في البطاقات توضيحية، والطريقة نفسها هي اللي أشتغل فيها.</p>
+    </section>
+
+    <section class="block">
+      <h2>المراجعة والأمان قبل أي نشر</h2>
+      <p class="sub">الأدوات تتغير، بس هالقواعد ثابتة. وهي نفسها اللي أشتغل عليها مع أي جهة أو موظف يبي يبدأ.</p>
+      <div class="rules">
+        <div class="rule"><div class="tag">القرار</div><h3>أنا أقرر، وسيف يوزّع</h3><p>أعطي التوجيه لسيف، وهو يوزّع على الأقسام ويرجع لي. وأي شي يوصل للناس، منشور أو رسالة أو سعر، ينتظر موافقتي أول.</p></div>
+        <div class="rule"><div class="tag">الذاكرة</div><h3>ذاكرة متكاملة في النص</h3><p>اللي يتعلمه قسم البحث اليوم، يلقاه قسم المحتوى بكرة بدون ما أعيد الشرح.</p></div>
+        <div class="rule"><div class="tag">المسؤولية</div><h3>كل مهمة لها صاحب</h3><p>كل مهمة لها قسم مسؤول عنها، وموعد، وحالة واضحة: اعتُمدت أو انرفضت أو تأجلت.</p></div>
+        <div class="rule"><div class="tag">الأمان</div><h3>قسم يحرس الباقين</h3><p>قبل ما يطلع أي شي، قسم الأمن يتأكد إنه ما فيه بيانات عملاء أو معلومات سرية.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>من وين نبدأ؟</h2>
+      <p class="sub">ما تحتاج ثمانية أقسام عشان تبدأ. نبدأ بمهمة وحدة تتكرر عندك، ونبني حولها.</p>
+      <div class="choose">
+        <div class="path">
+          <h3>للموظف أو المدير</h3>
+          <p>عندك مهمة تتكرر في دوامك؟ في الاستشارة الفردية نفرزها، ونحدد شو يتفوّض للذكاء الاصطناعي وشو يبقى عندك. تطلع بخطوة أولى تقدر تبدأ فيها.</p>
+          <a class="btn" href="/consultation/">احجز استشارة</a>
+        </div>
+        <div class="path dark">
+          <h3>للجهة أو الفريق</h3>
+          <p>خلنا نفهم المهمة المتكررة عندكم، والفريق اللي يراجعها، وحدود البيانات. بعدها نشوف إذا نظام التشغيل بالوكلاء يناسبكم.</p>
+          <a class="btn ghost" href="/ar/contact/">نتكلم عن جهتك</a>
+        </div>
+      </div>
+      <p class="proof"><span><bdi dir="ltr">+50</bdi> ورشة وبرنامج تدريبي</span><span><bdi dir="ltr">+21</bdi> جهة حكومية وأكاديمية وخاصة</span></p>
+      <div class="nextbox" id="next" hidden>
+        <h3>خذت الدليل. الخطوة الياية؟</h3>
+        <p>في الاستشارة الفردية نشتغل على مهمة وحدة تتكرر في شغلك: نحدد شو يتفوّض للوكلاء وشو يبقى عندك، وتطلع بخطوة أولى تبدأ فيها.</p>
+        <div class="gd-btns"><a class="btn" href="/consultation/">احجز استشارة</a><a class="btn ghost" href="/gifts/">شوف باقي الأدلة</a></div>
+      </div>
+      <div class="giftbox" id="gift">
+        <div class="gb-intro">
+          <h3>خذ دليل مجاني وابدأ بروحك</h3>
+          <p>اختار الدليل اللي يناسبك، وعبّ بياناتك، والدليل يفتح لك على طول. ولو كتبت المهمة اللي تتكرر عندك، أعرف من وين نبدأ لو تواصلنا.</p>
+        </div>
+        <form id="gform" novalidate>
+          <label class="fl" for="g-gift">الدليل</label>
+          <select id="g-gift" name="gift" class="fi" required>
+            <option value="claude-desk">وظّف Claude في مشروعك</option>
+            <option value="30-days">30 يوم مع Claude</option>
+            <option value="first-product">من خبرتك لأول منتج</option>
+            <option value="b2a">جهّز موقعك للوكلاء</option>
+          </select>
+          <div class="frow">
+            <div><label class="fl" for="g-name">الاسم الكامل</label><input id="g-name" class="fi" autocomplete="name" maxlength="80" placeholder="الاسم الأول واسم العائلة" required></div>
+            <div><label class="fl" for="g-role">أنت</label>
+              <select id="g-role" class="fi" required><option value="">اختار</option><option value="employee">موظف</option><option value="manager">مدير</option><option value="entity">أمثّل جهة</option></select></div>
+          </div>
+          <div class="frow">
+            <div><label class="fl" for="g-email">الإيميل</label><input id="g-email" type="email" class="fi ltr" autocomplete="email" inputmode="email" maxlength="120" required></div>
+            <div><label class="fl" for="g-phone">رقم الموبايل</label><input id="g-phone" type="tel" class="fi ltr" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="05X XXX XXXX" required></div>
+          </div>
+          <label class="fl" for="g-org">جهة العمل <span>(اختياري)</span></label>
+          <input id="g-org" class="fi" autocomplete="organization" maxlength="80">
+          <label class="fl" for="g-task">شو أكثر مهمة تتكرر عندك؟ <span>(اختياري)</span></label>
+          <textarea id="g-task" class="fi" rows="2" maxlength="240" placeholder="مثال: أجهّز تقرير أسبوعي من ثلاث مصادر"></textarea>
+          <p class="hint">لا تكتب أسماء عملاء أو أي معلومة سرية.</p>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="ferr" id="g-err" role="alert" hidden></p>
+          <button class="btn" id="g-btn" type="submit">احصل على الدليل</button>
+        </form>
+        <div class="gdone" id="gdone" hidden>
+          <h3>دليلك جاهز</h3>
+          <p>افتحه وانسخ البرومبتات منه مباشرة، أو حمّله PDF وخلّه عندك.</p>
+          <div class="gd-btns"><a class="btn" id="gd-guide" href="/gifts/">افتح الدليل</a><a class="btn ghost" id="gd-pdf" href="/gifts/">حمّل PDF</a></div>
+          <p class="privacy"><a href="/gifts/">شوف باقي الهدايا</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>أسئلة قبل ما نبدأ</h2>
+      <div class="faq">
+        <details><summary>شو هو نظام التشغيل بالوكلاء؟</summary><p>طريقة ترتّب فيها الشغل المتكرر: لكل مهمة مسؤول واضح، وذاكرة وحدة للمعلومات، ودليل مكتوب بالخطوات، ومراجعة قبل أي نشر. الوكلاء يجهّزون الشغل، وأنت أو فريقك تعتمدون القرار.</p></details>
+        <details><summary>هل أحتاج أقسام مثل اللي في العرض؟</summary><p>لا. الأقسام في العرض مثال لطريقة التنظيم. البداية تكون بمهمة وحدة تتكرر، وبعدها تقرر إذا تحتاج توسّع.</p></details>
+        <details><summary>من يقرر قبل النشر أو الإرسال؟</summary><p>الوكيل يجهّز، والقرار والنشر والإرسال تبقى عند الشخص المسؤول. في مكتبي أنا، كل شي يمر على سيف ويوصلني قبل ما يطلع.</p></details>
+        <details><summary>شو عن البيانات الحساسة؟</summary><p>نحدد من البداية شو ما ينحط في الأدوات، ومن عنده صلاحية يراجع المخرجات. وسياسة البيانات النهائية تبقى عند جهتك.</p></details>
+        <details><summary>العرض اللي فوق حقيقي؟</summary><p>الطريقة حقيقية وأشتغل فيها في شغلي. المهام والأرقام اللي في العرض أمثلة توضيحية، مو بيانات حية.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>عيسى المناعي</span>
+  <span>الأقسام والمهام في هذا العرض أمثلة توضّح طريقة العمل.</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var W = 1672, H = 941;
+  var HUES = ["#3b82f6", "#ec4899", "#10b981", "#f59e0b", "#06b6d4", "#ef4444", "#a855f7", "#84cc16"];
+  // Same order as the pods in every drawing.
+  var DEPTS = [
+    { dept: "المنسق العام", agent: "سيف", does: "حلقة الوصل بيني وبين الأقسام: يستلم توجيهي، يوزّع المهام على القسم المختص، يتابعها، ويرفع لي كل شي في قرار واحد." },
+    { dept: "الموقع", agent: "معاذ", does: "يجهّز تعديلات الموقع والصفحات، ويختبرها، وما ينشر شي قبل موافقتي." },
+    { dept: "المالية والعملاء", agent: "راشد", does: "يرتّب طلبات الاستشارات والعروض والحسابات الشهرية، ويجهّز مسودة العرض للعميل." },
+    { dept: "البحث والرصد", agent: "راصد", does: "يتابع أخبار الذكاء الاصطناعي، ويحوّل المهم منها لأفكار في الذاكرة." },
+    { dept: "الورش والمحاضرات", agent: "حمدان", does: "يجهّز مخططات الورش، ويحوّل الفيديوهات اللي توصلني لحالات تدريبية." },
+    { dept: "التسويق والمحتوى", agent: "بلال", does: "فريق كامل للأفكار والسكربتات والتصميم والمونتاج والمنصات، وكله يمر علي قبل النشر." },
+    { dept: "الموارد البشرية والتدريب", agent: "ليلى", does: "تتابع أداء الوكلاء نفسهم، وتجهّز بطاقات تدريب أسبوعية لما تتغير طريقة شغل." },
+    { dept: "الأمن", agent: "طارق", does: "يراجع الصلاحيات، ويتأكد إن ما في بيانات عملاء أو مفاتيح تطلع برّا مكانها." }
+  ];
+  var SAIF = 0, RES = 3, MKT = 5, SEC = 7, OWN = "own", CORE = "core";
+  // One example item. Eissa only talks to Saif; Saif routes the work.
+  var STORY = [
+    { pb: "استلام توجيه", st: "توجيه جديد", path: [OWN, SAIF], hot: [SAIF], boss: true, t: "أعطي سيف توجيه: «أبي محتوى عن أكثر مشكلة تتكرر عند الموظفين هالأسبوع»." },
+    { pb: "توزيع المهام", st: "عند البحث", path: [SAIF, RES], hot: [SAIF, RES], t: "سيف يوزّع المهمة: يطلب من قسم البحث والرصد يدور على الجواب." },
+    { pb: "الرصد الأسبوعي", st: "ملاحظة محفوظة", path: [RES, CORE], hot: [RES], mem: true, t: "قسم البحث يلقى إن «كيف أختصر التقرير الأسبوعي؟» تكرر وايد، ويحفظه في الذاكرة المتكاملة." },
+    { pb: "توزيع المهام", st: "عند المحتوى", path: [SAIF, MKT], hot: [SAIF, MKT], t: "سيف يحوّل المهمة لقسم المحتوى." },
+    { pb: "كتابة سكربت ريل", st: "مسودة", path: [CORE, MKT], hot: [MKT], mem: true, t: "قسم المحتوى يقرا اللي لقاه البحث من الذاكرة المتكاملة، ويكتب مسودة ريل." },
+    { pb: "فحص الأمن", st: "مراجعة", path: [MKT, SAIF, SEC], hot: [SAIF, SEC], t: "المسودة ترجع لسيف، وسيف يطلب من قسم الأمن يراجعها: ما فيها اسم عميل ولا معلومة سرية." },
+    { pb: "حزمة القرار", st: "ينتظر قرار عيسى", path: [SEC, SAIF, OWN], hot: [SAIF], wait: true, boss: true, t: "سيف يجمع كل شي ويرفعه لي كقرار واحد. ما شي ينشر قبل ما أوافق." },
+    { pb: "النشر", st: "اعتُمدت", path: [OWN, SAIF, MKT], hot: [SAIF, MKT], boss: true, t: "أعتمد عند سيف، وسيف يرجّعها لقسم المحتوى. والنشر بيدي أنا." },
+    { pb: "قراءة الأرقام", st: "درس محفوظ", path: [MKT, CORE], hot: [MKT], mem: true, t: "بعد النشر، الأرقام ترجع للذاكرة المتكاملة، والدرس ينحفظ للمرة الجاية." }
+  ];
+
+  var shots = [], cur = 0, step = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer = null;
+  var stage = document.getElementById("stage"), chipsEl = document.getElementById("chips");
+  var imgA = document.getElementById("imgA"), imgB = document.getElementById("imgB");
+  var memL = document.getElementById("memLayer"), flowL = document.getElementById("flowLayer");
+  var coreLbl = document.getElementById("coreLbl"), owner = document.getElementById("owner"), ownerState = document.getElementById("ownerState");
+  var NS = "http://www.w3.org/2000/svg";
+  function sv(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+  function curve(a, b, bend) {
+    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    return "M" + a[0] + " " + a[1] + " Q" + (mx - dy / L * bend) + " " + (my + dx / L * bend) + " " + b[0] + " " + b[1];
+  }
+  function shot() { return shots[cur]; }
+  function ownerCorner(s) {
+    // Top corner farthest from every pod.
+    var best = null;
+    [0, 1].forEach(function (cx) {
+      var x = cx ? W * .9 : W * .1, y = H * .08, d = Infinity;
+      s.pods.forEach(function (p) { d = Math.min(d, Math.hypot(p[0] - x, p[1] - y)); });
+      if (!best || d > best.d) best = { cx: cx, d: d, x: x, y: y + 30 };
+    });
+    return best;
+  }
+  function pt(k) {
+    var s = shot();
+    if (k === CORE) return s.core;
+    if (k === OWN) {
+      var r = stage.getBoundingClientRect(), o = owner.getBoundingClientRect(), sc = Math.max(r.width / W, r.height / H);
+      var ox = (r.width - W * sc) / 2, oy = (r.height - H * sc) / 2;
+      return [(o.left + o.width / 2 - r.left - ox) / sc, (o.bottom - r.top - oy) / sc];
+    }
+    return s.pods[k];
+  }
+  // The SVG uses "slice", so map image coords to stage % the same way.
+  function toPct(p) {
+    var r = stage.getBoundingClientRect(), sc = Math.max(r.width / W, r.height / H);
+    var ox = (r.width - W * sc) / 2, oy = (r.height - H * sc) / 2;
+    return [(ox + p[0] * sc) / r.width * 100, (oy + p[1] * sc) / r.height * 100];
+  }
+
+  function drawChips() {
+    var s = shot(); chipsEl.innerHTML = "";
+    DEPTS.forEach(function (d, i) {
+      var desks = s.desks[i], maxY = Math.max.apply(null, desks.map(function (q) { return q[1]; }));
+      var p = toPct([s.pods[i][0], Math.min(maxY + H * .15, H - 26)]);
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.i = i;
+      b.style.setProperty("--c", HUES[i]);
+      b.style.right = (100 - p[0]) + "%"; b.style.top = p[1] + "%";
+      b.innerHTML = "<b></b><small></small>";
+      b.firstChild.textContent = d.dept; b.lastChild.textContent = d.agent;
+      b.setAttribute("aria-label", d.dept + "، الوكيل " + d.agent);
+      b.addEventListener("click", function () { openCard(i); });
+      chipsEl.appendChild(b);
+    });
+    var cp = toPct([s.core[0], s.core[1] + 112]);
+    coreLbl.style.right = (100 - cp[0]) + "%"; coreLbl.style.top = cp[1] + "%";
+    chipsEl.children[SAIF].classList.add("lead");
+    var c = ownerCorner(s);
+    owner.style.left = c.cx ? "" : "14px"; owner.style.right = c.cx ? "14px" : "";
+    hot(STORY[step]);
+  }
+
+  function drawMem() {
+    var s = shot(); memL.innerHTML = "";
+    sv("circle", { cx: s.core[0], cy: s.core[1], r: 150, "class": "core-glow" }, memL);
+    if (!playing) return;
+    s.pods.forEach(function (p, i) {
+      var d = curve(p, s.core, i % 2 ? 26 : -26);
+      sv("path", { d: d, "class": "mem", stroke: HUES[i] }, memL);
+      [0, 1, 2].forEach(function (j) {
+        var back = j === 2, dot = sv("circle", { r: back ? 5 : 4, fill: back ? "#e9d5ff" : HUES[i], opacity: .55 }, memL);
+        var m = sv("animateMotion", { dur: "3.6s", repeatCount: "indefinite", begin: (-j * 1.2 - i * .3) + "s", path: d, keyPoints: back ? "1;0" : "0;1", keyTimes: "0;1", calcMode: "linear" }, dot);
+      });
+    });
+  }
+
+  var anim = 0;
+  function legColor(to) { return to === OWN ? "#f97316" : to === CORE ? "#c084fc" : HUES[to]; }
+  function drawFlow() {
+    cancelAnimationFrame(anim);
+    var st = STORY[step]; flowL.innerHTML = "";
+    // Standing line: Eissa talks to Saif only.
+    sv("path", { d: curve(pt(OWN), pt(SAIF), -40), "class": "link" + (st.boss ? " on" : "") }, flowL);
+    var legs = [], total = 0;
+    for (var i = 0; i < st.path.length - 1; i++) {
+      var to = st.path[i + 1], col = legColor(to);
+      var p = sv("path", { d: curve(pt(st.path[i]), pt(to), 50), "class": "trail", stroke: col }, flowL);
+      var L = p.getTotalLength();
+      p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+      legs.push({ p: p, L: L, start: total, col: col }); total += L;
+    }
+    var end = pt(st.path[st.path.length - 1]), last = legs[legs.length - 1];
+    var ring = sv("circle", { cx: end[0], cy: end[1], r: 30, "class": "arrive", stroke: last.col }, flowL);
+    var tok = sv("circle", { r: 20, fill: legs[0].col, stroke: "#fff", "stroke-width": 4 }, flowL);
+    var dur = 900 * legs.length + 600, t0 = performance.now();
+    function frame(now) {
+      var k = playing ? Math.min(1, (now - t0) / dur) : 1;
+      var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, dist = e * total;
+      legs.forEach(function (g) {
+        var done = Math.max(0, Math.min(g.L, dist - g.start));
+        g.p.style.strokeDashoffset = g.L - done;
+        if (done > 0 && done < g.L || (done === g.L && g === last)) {
+          var q = g.p.getPointAtLength(done); tok.setAttribute("cx", q.x); tok.setAttribute("cy", q.y); tok.setAttribute("fill", g.col);
+        }
+      });
+      if (k < 1) anim = requestAnimationFrame(frame);
+      else { ring.classList.add("in"); tok.setAttribute("cx", end[0]); tok.setAttribute("cy", end[1]); }
+    }
+    anim = requestAnimationFrame(frame);
+  }
+
+  function hot(st) {
+    Array.prototype.forEach.call(chipsEl.children, function (c) { c.classList.toggle("hot", st.hot.indexOf(+c.dataset.i) > -1); });
+    owner.classList.toggle("wait", !!st.wait);
+    ownerState.textContent = st.wait ? "بانتظار القرار" : "يقرر عبر سيف";
+  }
+
+  var dotsEl = document.getElementById("dots");
+  STORY.forEach(function (_, i) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "الخطوة " + (i + 1));
+    b.addEventListener("click", function () { go(i, true); }); dotsEl.appendChild(b);
+  });
+  function go(i, user) {
+    step = (i + STORY.length) % STORY.length;
+    document.getElementById("stepN").textContent = "عرض توضيحي بأمثلة · الخطوة " + (step + 1) + " من " + STORY.length;
+    document.getElementById("stepT").textContent = STORY[step].t;
+    document.getElementById("taskPb").textContent = STORY[step].pb;
+    document.getElementById("taskSt").textContent = STORY[step].st;
+    Array.prototype.forEach.call(dotsEl.children, function (b, k) { b.classList.toggle("on", k === step); });
+    hot(STORY[step]); drawFlow();
+    if (user) restart();
+  }
+  function restart() { clearInterval(timer); if (playing) timer = setInterval(function () { go(step + 1); }, 5200); }
+  var playBtn = document.getElementById("play");
+  playBtn.addEventListener("click", function () {
+    playing = !playing;
+    playBtn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+    playBtn.setAttribute("aria-label", playing ? "إيقاف مؤقت" : "تشغيل");
+    drawMem(); drawFlow(); restart();
+  });
+  if (!playing) { playBtn.innerHTML = "&#9654;"; playBtn.setAttribute("aria-label", "تشغيل"); }
+
+  var card = document.getElementById("card");
+  function openCard(i) {
+    var d = DEPTS[i];
+    card.style.setProperty("--c", HUES[i]);
+    document.getElementById("cardT").textContent = d.dept;
+    document.getElementById("cardW").textContent = "الوكيل: " + d.agent;
+    document.getElementById("cardP").textContent = d.does;
+    card.hidden = false; cardFrom = document.activeElement; document.getElementById("cardX").focus();
+    Array.prototype.forEach.call(chipsEl.children, function (c) { c.classList.toggle("on", +c.dataset.i === i); });
+  }
+  var cardFrom = null;
+  function closeCard() {
+    if (card.hidden) return;
+    card.hidden = true;
+    Array.prototype.forEach.call(chipsEl.children, function (c) { c.classList.remove("on"); });
+    if (cardFrom && document.contains(cardFrom)) cardFrom.focus();
+  }
+  document.getElementById("cardX").addEventListener("click", closeCard);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCard(); });
+
+  var loading = 0;
+  function show(n, first) {
+    var want = (n + shots.length) % shots.length, ticket = ++loading;
+    var next = first ? imgA : imgB;
+    next.src = shots[want].src;
+    // Wait for the picture before moving labels, so they never sit on the wrong drawing.
+    (next.decode ? next.decode() : Promise.resolve()).catch(function () {}).then(function () {
+      if (ticket !== loading) return;
+      cur = want;
+      if (!first) { imgB.classList.remove("off"); imgA.classList.add("off"); var t = imgA; imgA = imgB; imgB = t; }
+      drawMem(); drawChips(); drawFlow();
+    });
+  }
+  function preload() { shots.forEach(function (s) { var im = new Image(); im.src = s.src; }); }
+  document.getElementById("rotPrev").addEventListener("click", function () { show(cur - 1); });
+  document.getElementById("rotNext").addEventListener("click", function () { show(cur + 1); });
+  window.addEventListener("resize", function () { if (shots.length) drawChips(); });
+
+  // Pod and desk positions per drawing (pixels in a 1672x941 image), same order as DEPTS.
+  shots = [
+    { src: "art/office-a.jpg", core: [837, 452], pods: [[934,181],[1276,299],[1447,471],[1330,695],[893,800],[354,740],[267,503],[262,334]], desks: [[[850,78],[1032,83]],[[1275,168]],[[1445,349]],[[1223,565],[1405,561]],[[801,681],[995,697]],[[201,584],[324,584],[433,591],[542,585],[205,700],[323,704],[435,697],[544,700]],[[195,405],[361,411]],[[262,221]]] },
+    { src: "art/office-b.jpg", core: [837, 452], pods: [[252,438],[500,250],[837,175],[1220,247],[1425,441],[1305,696],[840,773],[360,692]], desks: [[[180,307],[338,311]],[[494,100]],[[838,58]],[[1130,130],[1280,129]],[[1345,322],[1498,317]],[[1146,543],[1257,545],[1353,543],[1466,545],[1145,645],[1257,646],[1354,647],[1467,648]],[[726,651],[846,650]],[[352,556]]] },
+    { src: "art/office-c.jpg", core: [837, 456], pods: [[836,798],[389,677],[220,472],[424,266],[835,196],[1316,246],[1403,493],[1260,697]], desks: [[[727,669],[902,665]],[[389,555]],[[220,354]],[[348,155],[491,156]],[[724,77],[902,80]],[[1190,109],[1295,111],[1394,111],[1494,111],[1191,202],[1296,202],[1396,202],[1494,202]],[[1318,388],[1474,389]],[[1267,577]]] },
+    { src: "art/office-d.jpg", core: [837, 454], pods: [[1410,459],[1294,699],[838,786],[367,692],[253,445],[397,197],[840,158],[1260,210]], desks: [[[1330,334],[1503,337]],[[1298,569]],[[836,651]],[[286,576],[469,578]],[[179,343],[342,348]],[[266,79],[360,79],[452,80],[543,80],[261,166],[356,168],[455,168],[545,169]],[[808,76],[944,75]],[[1264,96]]] }
+  ];
+  show(0, true); go(0); restart(); preload();
+})();
+</script>
+
+<script type="module">
+  const $ = s => document.querySelector(s);
+  const ERR = {
+    name: 'اكتب اسمك الأول واسم العائلة، بالحروف بس.',
+    email: 'الإيميل مب واضح. تأكد منه، يمكن فيه غلطة.',
+    phone: 'اكتب رقم موبايل صحيح يبدأ بـ 05، أو رقم دولي مع رمز الدولة.',
+    role: 'اختار إذا أنت موظف أو مدير أو تمثّل جهة.',
+  };
+  const qs = new URLSearchParams(location.search);
+  // Someone who came from a guide (link in the guide, or a gift already unlocked in this browser)
+  // has given their details: show the consultation step instead of asking again.
+  const from = qs.get('from') || '';
+  const fromGuide = /^gift-(claude-desk|30-days|first-product|b2a)$/.test(from);
+  const unlocked = ((document.cookie.match(/(?:^|;\s*)eg_gifts=([^;]*)/) || [])[1] || '').split('.')
+    .some(g => ['claude-desk', '30-days', 'first-product', 'b2a'].includes(g));
+  if (fromGuide || unlocked) {
+    $('#gift').hidden = true; $('#next').hidden = false;
+  }
+  if (fromGuide) document.querySelectorAll('a[href="/consultation/"]').forEach(a => { a.href = '/consultation/?from=' + from; });
+  const preset = qs.get('g');
+  if (preset && $('#g-gift option[value="' + CSS.escape(preset) + '"]')) $('#g-gift').value = preset;
+  $('#gform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const box = $('#g-err'), btn = $('#g-btn');
+    const err = m => { box.textContent = m; box.hidden = false; box.focus?.(); };
+    box.hidden = true;
+    const { checkLead } = await import('/gifts/lead-check.js');
+    const lead = checkLead({ name: $('#g-name').value, email: $('#g-email').value, phone: $('#g-phone').value });
+    if (lead.error) return err(ERR[lead.error]);
+    const role = $('#g-role').value;
+    if (!role) return err(ERR.role);
+    btn.disabled = true; btn.textContent = 'لحظة...';
+    try {
+      const r = await fetch('/api/gift', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        gift: $('#g-gift').value, name: lead.name, email: lead.email, phone: lead.phone, source: 'ai-agent-os', role,
+        org: $('#g-org').value, task: $('#g-task').value, website: e.target.website.value }) });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || !out.ok) throw new Error(out.error || 'failed');
+      $('#gd-guide').href = out.guide; $('#gd-pdf').href = out.file;
+      $('#gform').hidden = true; $('#gdone').hidden = false; $('#gdone h3').setAttribute('tabindex', '-1'); $('#gdone h3').focus();
+    } catch (x) {
+      err(ERR[x.message] || (x.message === 'invalid' ? 'تأكد من بياناتك وجرب مرة ثانية.' : 'صار خلل بسيط. جرب مرة ثانية بعد شوي.'));
+    } finally { btn.disabled = false; btn.textContent = 'احصل على الدليل'; }
+  });
+</script>
+</body>
+</html>

@@ -71,12 +71,9 @@
             <input id="f-email" name="email" type="email" class="field ltr mb-4" autocomplete="email" inputmode="email" maxlength="120" required>
             <label class="mb-1 block text-sm font-medium" for="f-phone">رقم الموبايل</label>
             <input id="f-phone" name="phone" type="tel" class="field ltr mb-4" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="05X XXX XXXX" required>
-            <label class="mb-1 block text-sm font-medium" for="f-ig">حسابك في إنستغرام <span class="text-[#626262]">(اختياري)</span></label>
-            <input id="f-ig" name="ig" class="field ltr mb-4" placeholder="@username" autocomplete="off" maxlength="31">
             <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <p id="f-err" class="mb-3 hidden text-sm text-[#c0392b]" role="alert"></p>
             <button id="f-btn" type="submit" class="w-full rounded-[2px] bg-[#2d5bff] px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#1e47e0] disabled:opacity-60">احصل على الهدية ←</button>
-            <p class="mt-4 text-xs leading-relaxed text-[#626262]">بياناتك تنحفظ عندي بس، وما تنشارك مع أي جهة. تبي تحذفها؟ راسلني على <a class="underline" href="https://wa.me/971506629326">واتساب</a>.</p>
           </form>
         </div>
       </div>
@@ -166,7 +163,6 @@ function route() {
   $('#g-title').textContent = g.title;
   $('#g-desc').textContent = g.desc;
   $('#g-points').innerHTML = g.points.map(p => `<li class="flex gap-3 leading-relaxed"><span class="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#2d5bff]"></span><span>${esc(p)}</span></li>`).join('');
-  $('#f-ig').value = $('#f-ig').value || store('gift_ig') || '';
   // كل هدية تحتاج تعبئة جديدة: الحقول تبدأ فاضية في كل مرة
   $('#f-name').value = ''; $('#f-email').value = ''; $('#f-phone').value = '';
   $('#f-err').classList.add('hidden');
@@ -189,19 +185,18 @@ const FIELD_ERR = {
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   const err = m => { $('#f-err').textContent = m; $('#f-err').classList.remove('hidden'); };
-  const ig = $('#f-ig').value.trim().replace(/^@/, '');
+  // Instagram comes only from the ManyChat link (stored on arrival), never from a form field.
+  const ig = store('gift_ig') || '';
   const { checkLead } = await import('/gifts/lead-check.js');
   const lead = checkLead({ name: $('#f-name').value, email: $('#f-email').value, phone: $('#f-phone').value });
   if (lead.error) return err(FIELD_ERR[lead.error]);
   const { name, email, phone } = lead;
-  if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return err('حساب إنستغرام فيه حروف إنجليزية وأرقام ونقطة وشرطة سفلية بس.');
   const btn = $('#f-btn'); btn.disabled = true; btn.textContent = 'لحظة...';
   try {
     const r = await fetch('/api/gift', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ gift: current.slug, name, email, phone, ig, mc: store('gift_mc') || '', website: e.target.website.value }) });
+      body: JSON.stringify({ gift: current.slug, name, email, phone, ig, source: 'gifts-page', mc: store('gift_mc') || '', website: e.target.website.value }) });
     const out = await r.json().catch(() => ({}));
     if (!r.ok || !out.ok) throw new Error(out.error || 'failed');
-    if (ig) store('gift_ig', ig);
     $('#d-link').href = out.file;
     $('#d-guide').href = out.guide;
     show('done');

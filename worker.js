@@ -13,6 +13,11 @@ const PDF_NAMES = {
   'first-product': 'من خبرتك لأول منتج - دليل عيسى المناعي.pdf',
   'b2a': 'جهّز موقعك للوكلاء - دليل عيسى المناعي.pdf',
 };
+// Where the form was sent from, and the role a visitor picks. Anything else is stored as unknown.
+const SOURCES = { 'gifts-page': 'صفحة الهدايا', 'ai-agent-os': 'صفحة نظام التشغيل بالوكلاء' };
+const ROLES = { employee: 'موظف', manager: 'مدير', entity: 'يمثّل جهة' };
+const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+const giftTitle = g => PDF_NAMES[g].replace(' - دليل عيسى المناعي.pdf', '');
 const ALLOWED_ORIGINS = /^(https:\/\/(www\.)?eissaalmannaei\.ae|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 
 const json = (body, status = 200, extra = {}) =>
@@ -58,13 +63,29 @@ async function handleGift(request, env) {
   // Honeypot: bots fill the hidden field. Answer as if it worked, record nothing.
   if (b.website) return json({ ok: true, file, guide });
 
+  // Optional details. Free text is trimmed and capped; the page asks people not to write confidential data.
+  const source = SOURCES[b.source] ? b.source : 'gifts-page';
+  const role = ROLES[b.role] ? b.role : '';
+  const org = clean(b.org, 80);
+  const task = clean(b.task, 240);
+  const consent = b.consent === true;
+
   const event = {
     token: env.SHEET_TOKEN,
     event_type: 'LEAD_MAGNET_REQUEST',
     channel: 'website',
     lead_magnet_id: 'LM-' + gift,
-    campaign_id: 'gifts-page',
+    campaign_id: source,
     name, email, phone, ig_username: ig,
+    // Structured fields for the Gift_Requests tab (Code.gs 1.2.0+).
+    gift_title: giftTitle(gift), gift_file: PDF_NAMES[gift], source_page: SOURCES[source],
+    role: role ? ROLES[role] : '', organization: org, recurring_task: task, marketing_consent: consent,
+    // The same details as one readable line, kept in Interactions.Raw_Response on any Code.gs version.
+    raw_response: [
+      'الهدية: ' + giftTitle(gift), 'الملف: ' + PDF_NAMES[gift], 'الصفحة: ' + SOURCES[source],
+      role && 'الدور: ' + ROLES[role], org && 'الجهة: ' + org, task && 'المهمة المتكررة: ' + task,
+      'موافقة التواصل: ' + (consent ? 'نعم' : 'لا'),
+    ].filter(Boolean).join(' | '),
   };
   if (/^[0-9]{1,20}$/.test(mc)) event.manychat_contact_id = mc;
 
@@ -77,6 +98,14 @@ async function handleGift(request, env) {
       });
       const out = await r.json().catch(() => ({}));
       if (!out.ok) console.error('sheet_rejected', gift, out.error || r.status);
+      // A separate consent event, so Customers.Email_Marketing_Consent is set only when the box was ticked.
+      if (out.ok && consent) {
+        await fetch(env.SHEET_URL, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ token: env.SHEET_TOKEN, event_type: 'CONSENT_GIVEN', channel: 'website', campaign_id: source, email, raw_response: 'موافقة على التواصل من ' + SOURCES[source] }),
+          signal: AbortSignal.timeout(10000),
+        }).catch(err => console.error('consent_unreachable', gift, String(err)));
+      }
     } catch (err) {
       console.error('sheet_unreachable', gift, String(err));
     }
